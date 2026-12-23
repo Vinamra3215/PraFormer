@@ -137,7 +137,7 @@ Computes PSNR, SSIM, LPIPS and FID on the test set using the best checkpoint, wi
 - SSIM uses torchmetrics (11×11 Gaussian window, σ = 1.5).
 - LPIPS uses AlexNet on inputs mapped to [−1, 1].
 - FID is computed on 8-bit images.
-
+ 
 ## Reproducing the paper's experiments
 
 | Paper | Experiment | Scripts |
