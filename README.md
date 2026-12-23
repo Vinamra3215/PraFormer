@@ -27,7 +27,7 @@ PraFormer/
 ├── dwt_utils.py               # SWT analysis and adjoint synthesis
 ├── losses.py                  # Adaptive band loss + image-domain losses
 ├── edge_loss.py               # Sobel edge + FFT high-frequency loss
-├── train.py                   # Train PraFormer (synthetic T1 1-NSA -> 8-NSA)
+├── train.py                   # Train PraFormer (synthetic T1 1-NSA → 8-NSA)
 ├── evaluate.py                # Test-set PSNR / SSIM / LPIPS / FID
 ├── requirements.txt
 ├── Dataset.md                 # Datasets, splits and how they are built
@@ -39,17 +39,17 @@ PraFormer/
 │   ├── baselines/                   # one file per competing method
 │   └── ablations/                   # one file per ablation variant
 ├── preprocessing/
-│   ├── m4raw/                 # M4Raw T1/T2 synthetic 1->8 pairs and real 1->2 LOO pairs
-│   ├── knee/                  # fastMRI knee synthetic 1->8 pairs
+│   ├── m4raw/                 # M4Raw T1/T2 synthetic 1→8 pairs and real 1→2 LOO pairs
+│   ├── knee/                  # fastMRI knee synthetic 1→8 pairs
 │   └── common/                # Rician noise model, load-time normalisation
 └── experiments/               # Scripts for every experiment (see experiments/README.md)
-    ├── t1_synthetic/          # Optuna search + main T1 training           (Table 1)
-    ├── real_loo_1to2/         # real 1->2 NSA leave-one-out                (Table 1)
-    ├── baselines/             # BM3D, DnCNN, MWCNN, FSQ-VQVAE, DMID, NAFNet, Restormer, Pureformer (Table 1)
-    ├── ablations/             # factorial ablation                          (Table 3)
-    ├── segmentation/          # BraTS T1ce downstream segmentation         (Table 4)
-    ├── knee/                  # T1 brain -> knee transfer                  (Table 5)
-    └── t1_to_t2/              # T1 -> T2 transfer                          (Table 6)
+    ├── t1_synthetic/          # Optuna search + main T1 training          (Table 1)
+    ├── real_loo_1to2/         # real 1→2 NSA leave-one-out                (Table 1)
+    ├── baselines/             # eight competing methods                   (Table 1)
+    ├── ablations/             # factorial ablation                        (Table 3)
+    ├── segmentation/          # BraTS T1ce downstream segmentation        (Table 4)
+    ├── knee/                  # T1 brain → knee transfer                  (Table 5)
+    └── t1_to_t2/              # T1 → T2 transfer                          (Table 6)
 ```
 
 ## Installation
@@ -137,7 +137,7 @@ Computes PSNR, SSIM, LPIPS and FID on the test set using the best checkpoint, wi
 - SSIM uses torchmetrics (11×11 Gaussian window, σ = 1.5).
 - LPIPS uses AlexNet on inputs mapped to [−1, 1].
 - FID is computed on 8-bit images.
- 
+
 ## Reproducing the paper's experiments
 
 | Paper | Experiment | Scripts |
